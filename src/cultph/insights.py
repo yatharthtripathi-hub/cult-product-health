@@ -134,6 +134,8 @@ def unbiased_reviews(reviews: pd.DataFrame, labels_by_pool: dict[str, str]) -> p
 def coverage_cutoffs(unb: pd.DataFrame) -> dict[tuple[str, str], date]:
     """(platform, unit) -> earliest date with complete data, for capped listings."""
     out: dict[tuple[str, str], date] = {}
+    if unb.empty:
+        return out
     for (plat, pool), g in unb.groupby(["platform", "pool"]):
         if len(g) >= CAPS.get(plat, 100) - CAP_SLACK:
             cut = g["day"].min()
@@ -150,6 +152,8 @@ def windows(today: date, n: int = 8) -> list[tuple[date, date]]:
 
 def review_trends(unb: pd.DataFrame, today: date, n_windows: int = 8) -> pd.DataFrame:
     """One row per platform x unit x window: n, avg stars, share of 1-2 star, completeness."""
+    if unb.empty:
+        return pd.DataFrame()
     cuts = coverage_cutoffs(unb)
     rows = []
     for (plat, unit), g in unb.groupby(["platform", "unit"]):
@@ -176,6 +180,8 @@ def final_labels(labels: pd.DataFrame) -> pd.DataFrame:
 
 def issue_mix(unb: pd.DataFrame, labels: pd.DataFrame, start: date, end: date) -> pd.DataFrame:
     """Issue counts among <=3 star unbiased reviews in [start, end], with label coverage per unit."""
+    if unb.empty or labels.empty:
+        return pd.DataFrame(columns=["platform", "unit", "code", "reviews", "labelled", "low_reviews", "coverage"])
     low = unb[(unb["rating"] <= 3) & (unb["day"] >= start) & (unb["day"] <= end)]
     fin = final_labels(labels)
     merged = low.merge(fin[["review_id", "final_codes"]], on="review_id", how="left")
@@ -203,6 +209,8 @@ def daily_snapshots(snaps: pd.DataFrame) -> pd.DataFrame:
 
 def snapshot_change(snaps: pd.DataFrame, today: date, days: int = WINDOW) -> pd.DataFrame:
     """Per listing: now vs the last snapshot on or before today-days (if history reaches that far)."""
+    if snaps.empty:
+        return pd.DataFrame()
     d = daily_snapshots(snaps)
     rows = []
     for asin, g in d.groupby("asin"):

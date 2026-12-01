@@ -5,7 +5,7 @@ This guide takes a fresh computer to a running dashboard. Everything except the 
 ## 1. Install (about 5 minutes)
 
 ```bash
-git clone https://github.com/akashub/cult-product-health.git
+git clone https://github.com/yatharthtripathi-hub/cult-product-health.git
 cd cult-product-health
 ```
 
@@ -27,6 +27,7 @@ It asks for each value in turn. Press Enter to skip any you don't have yet. Valu
 | Value | Where to get it |
 |---|---|
 | `ANTHROPIC_API_KEY` | console.anthropic.com → API Keys. Needed for the AI review labels. |
+| `OPENAI_API_KEY` | An OpenAI API key, if `ai.provider` is set to `openai` in the private configuration. |
 | Telegram (optional) | Message **@BotFather** → `/newbot` to get the bot token. Send your bot a message, then open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`. |
 | Slack (optional) | Slack → Apps → Incoming Webhooks → create a webhook URL. |
 | Email (optional) | For Gmail: host `smtp.gmail.com`, port `465`, your address, and an **app password** (Google Account → Security → App passwords). |

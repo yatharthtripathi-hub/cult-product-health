@@ -10,6 +10,15 @@ from cultph.insights import (
 TODAY = date(2026, 9, 25)
 
 
+def test_insights_work_before_any_marketplace_data_exists():
+    empty = pd.DataFrame()
+    inputs = Inputs(empty, empty, empty)
+    assert coverage_cutoffs(empty) == {}
+    assert review_trends(empty, TODAY).empty
+    assert issue_mix(empty, empty, TODAY, TODAY).empty
+    assert isinstance(build_insights(inputs, TODAY), list)
+
+
 def _snap(asin, product, pool, platform="amazon", avg=3.5, n=100):
     return {"asin": asin, "parent_asin": pool, "product": product, "platform": platform, "captured_at": "2026-09-24T10:00:00",
             "avg_rating": avg, "total_ratings": n, "p5": 50, "p4": 10, "p3": 10, "p2": 10, "p1": 20,
